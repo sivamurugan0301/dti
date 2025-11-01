@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universal Language Translator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container py-4">
+    <h2 class="text-center mb-4">🌐 Offline Translator</h2>
+
+    <div class="row g-4">
+      <!-- Input Section -->
+      <div class="col-md-6">
+        <div class="card p-3">
+          <label for="textInput" class="form-label">Enter Text</label>
+          <textarea id="textInput" class="form-control" rows="5" placeholder="Type or paste here..."></textarea>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <div class="doc-upload-wrapper">
+              <label for="docUpload" class="form-label mb-0">Upload document</label>
+              <input type="file" id="docUpload" class="form-control doc-upload" accept=".txt,.doc,.docx,.pdf" title="Upload document (txt, doc, docx, pdf)" placeholder="Choose a document..." />
+            </div>
+            <button class="btn btn-secondary" onclick="openCamera()">📷 Camera</button>
+            <button class="btn btn-success" onclick="speakText('textInput')">🎤 Speak</button>
+          </div>
+          <button class="btn btn-primary translate-btn mt-3" onclick="translateText()">🔁 Translate</button>
+        </div>
+      </div>
+
+      <!-- Output Section -->
+      <div class="col-md-6">
+        <div class="card p-3">
+          <label for="outputText" class="form-label">Translated Output (English)</label>
+          <textarea id="outputText" class="form-control" rows="5" readonly></textarea>
+          <div class="text-center mt-3">
+            <button class="btn btn-info" onclick="speakText('outputText')">🔊 Listen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
